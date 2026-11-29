@@ -29,6 +29,8 @@ jobs:
       - name: Install with raucle-detect
         run: uv sync --locked --no-build --extra raucle --extra llm-guard
       - name: Run benchmark
+        env:
+          RAUCLE_INOLA_API_KEY: ${{ secrets.RAUCLE_INOLA_API_KEY }}
         run: uv run --locked --no-build raucle-bench
       - name: Commit results
         env:

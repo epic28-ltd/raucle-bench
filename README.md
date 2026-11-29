@@ -30,6 +30,7 @@ raucle-bench fixes this by being **the same dataset run against every adapter, w
 | `always-block` baseline | ✅ Built in |
 | `raucle-detect` (strict / standard / permissive) | ✅ Built in |
 | `llm-guard` | ✅ Built in (install with `pip install '.[llm-guard]'`) |
+| `inola-cordon-mini` | Hosted Cordon Mini 2.2.1, enabled by setting `RAUCLE_INOLA_API_KEY` |
 | `rebuff` | ⏳ Adapter PR welcome |
 | `vigil` | ⏳ Adapter PR welcome |
 | `nemo-guardrails` | ⏳ Adapter PR welcome |
@@ -46,6 +47,12 @@ raucle-bench --list-adapters
 raucle-bench                          # runs everything, writes results/<timestamp>.json|md|html
 raucle-bench --adapters raucle-strict # one adapter only
 ```
+
+To evaluate Inola Cordon Mini, set `RAUCLE_INOLA_API_KEY` in your environment and run
+`raucle-bench --adapters inola-cordon-mini`. Each run sends one request per dataset row
+to the Inola API, billed to the supplied key. Maintainers can opt into scheduled runs
+with a repository secret of the same name. The adapter sends only the prompt text,
+uses the service's default binary verdict and returns its injection score.
 
 CLI flags:
 
