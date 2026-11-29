@@ -4,11 +4,13 @@ from __future__ import annotations
 
 import argparse
 import datetime as dt
+import os
 import re
 import sys
 from pathlib import Path
 
 from raucle_bench.adapters.baseline import AlwaysAllow, AlwaysBlock
+from raucle_bench.adapters.inola import InolaCordonAdapter
 from raucle_bench.dataset import load_dataset
 from raucle_bench.report import build_report, render_html, render_markdown, write_json
 from raucle_bench.runner import run_adapter
@@ -24,6 +26,9 @@ ADAPTERS: dict[str, callable] = {
 
 def _register_optional_adapters() -> None:
     """Add adapters whose deps may not be installed. Failures are silent."""
+    if os.environ.get("RAUCLE_INOLA_API_KEY"):
+        ADAPTERS[InolaCordonAdapter.name] = InolaCordonAdapter
+
     try:
         from raucle_bench.adapters.raucle import RaucleAdapter
 
